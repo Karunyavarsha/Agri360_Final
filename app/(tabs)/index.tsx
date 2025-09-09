@@ -1,14 +1,13 @@
 import React from 'react';
 import {
+  Image,
+  ImageBackground,
   StatusBar,
   StyleSheet,
-  useColorScheme,
-  View,
   Text,
-  Image,
   TouchableOpacity,
-  Alert,
-  ImageBackground,
+  useColorScheme,
+  View
 } from 'react-native';
 
 const BACKGROUND_IMAGE = {
@@ -22,7 +21,8 @@ export default function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   const handleGetStarted = () => {
-    Alert.alert('Welcome to Agri360!', "Let's get started!");
+    console.log('Button pressed!');
+    alert('Welcome to Agri360!', "Let's get started!");
   };
 
   return (
@@ -37,6 +37,7 @@ export default function App() {
           styles.overlay,
           { backgroundColor: isDarkMode ? 'rgba(26,26,26,0.7)' : 'rgba(255,255,255,0.7)' },
         ]}
+        pointerEvents="none"
       />
       <View style={styles.content}>
         <Image source={LOGO_IMAGE} style={styles.logo} resizeMode="contain" />
@@ -64,6 +65,7 @@ const styles = StyleSheet.create({
   overlay: {
     ...StyleSheet.absoluteFillObject,
     zIndex: 1,
+     pointerEvents: 'none',
   },
   content: {
     flex: 1,
